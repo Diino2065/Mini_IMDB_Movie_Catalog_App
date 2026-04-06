@@ -1,6 +1,5 @@
 package com.example.mini_imdb_movie_class_catalog;
 
-import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,11 +41,14 @@ public class ActorAdapter extends RecyclerView.Adapter<ActorAdapter.ActorViewHol
             holder.actorRole.setVisibility(View.GONE);
         }
 
-        holder.actorImage.setImageResource(R.mipmap.ic_launcher);
         String imageUrl = normalizeImageUrl(actor.getPictureUrl());
+        Glide.with(holder.itemView)
+                .clear(holder.actorImage);
+        holder.actorImage.setImageResource(R.mipmap.ic_launcher);
+
         if (!imageUrl.isEmpty()) {
-            Glide.with(holder.actorImage)
-                    .load(Uri.parse(imageUrl))
+            Glide.with(holder.itemView)
+                    .load(imageUrl)
                     .placeholder(R.mipmap.ic_launcher)
                     .error(R.mipmap.ic_launcher)
                     .centerCrop()
@@ -71,10 +73,6 @@ public class ActorAdapter extends RecyclerView.Adapter<ActorAdapter.ActorViewHol
 
         if (trimmed.startsWith("http://")) {
             return "https://" + trimmed.substring("http://".length());
-        }
-
-        if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
-            return "https://" + trimmed;
         }
 
         return trimmed;
