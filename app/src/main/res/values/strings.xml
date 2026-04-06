@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Mini IMDb Movie Catalog</string>
+    <string name="catalog_title">Mini IMDb Movie Catalog</string>
+    <string name="catalog_subtitle">Klikom na movie mozete vidjeti pricu filma kao i cast</string>
+    <string name="movie_about_label">About</string>
+    <string name="movie_cast_label">Cast</string>
+    <string name="movie_director_label">Director</string>
+    <string name="movie_meta_format">%1$s • %2$s • Rating %3$s</string>
+    <string name="movie_director_format">Director: %1$s</string>
+    <string name="movie_poster_cd">Movie poster</string>
+    <string name="actor_image_cd">Actor profile image</string>
+</resources>
